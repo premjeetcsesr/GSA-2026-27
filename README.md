@@ -149,8 +149,10 @@ python main.py
 
 ## 📚 Part 2: Product Understanding (`product-understanding/`)
 
+Product Understanding me **2 forms** hote hain — **Pre-Survey** (`productunderstandingpre.geministudentambassador.com`) aur **Post-Survey** (`productunderstandingpost.geministudentambassador.com`). Dono forms **ek hi `people.csv`** aur **ek hi `config.json`** use karte hain!
+
 ### Step 1 — Configure `product-understanding/config.json`
-Open **`product-understanding/config.json`** and update your Ambassador GID, Email, Name, and fixed survey answers:
+Open **`product-understanding/config.json`** and update your Ambassador details aur Pre/Post survey ke fixed answers:
 
 ```json
 {
@@ -166,15 +168,44 @@ Open **`product-understanding/config.json`** and update your Ambassador GID, Ema
     "slow_mo_ms": 30,
     "max_attempts": 3,
     "page_timeout_ms": 90000
+  },
+  "product_understanding_pre": {
+    "form_url": "https://productunderstandingpre.geministudentambassador.com/",
+    "exam_platforms": ["Google Gemini", "ChatGPT", "Google Search"],
+    "study_ai_tools": ["Google Gemini", "AI Mode", "ChatGPT"],
+    "frequency_options": ["Multiple times a day", "Daily"],
+    "confidence_rating": "5"
+  },
+  "product_understanding_post": {
+    "form_url": "https://productunderstandingpost.geministudentambassador.com/",
+    "know_feature_options": [
+      "Yes, knew and used it",
+      "Yes, knew but never used it",
+      "Yes, knew and used it"
+    ],
+    "useful_part_options": [
+      "All of the above",
+      "Interactive Learning",
+      "Diagnostic Quizzes"
+    ],
+    "useful_exam_options": ["Very useful", "Very useful", "Somewhat useful"],
+    "future_use_options": ["Definitely", "Definitely", "Maybe"],
+    "preferred_tool_for_notes": "Google Gemini",
+    "confidence_rating": "5"
   }
 }
 ```
+> **Note:**
+> - **Pre-Survey** me: Full Name, Registered Gmail ID, Ambassador GID/Email, Exam Platforms, Study AI Tools, Frequency, Confidence Rating (`5`), aur 7-tool Perception Matrix automatically fill hota hai.
+> - **Post-Survey** me: Name, Gmail ID, Ambassador GID/Email, Feature Awareness, Most Useful Part of Study Notebooks, Exam Usefulness, Future Use, Preferred AI Tool (`Google Gemini`), aur Confidence Rating (`5`) automatically fill hota hai.
+> - `"max_people": 0` rakhenge to `people.csv` ke **sabhi participants** submit honge.
 
 ---
 
-### Step 2 — CSV File Kahan Aur Kaise Lagani Hai
+### Step 2 — CSV File Kahan Aur Kaise Lagani Hai (`product-understanding/people.csv`)
 
-Open **`product-understanding/people.csv`** (the SAME file is used by both Pre-Survey and Post-Survey!) and add participants in this format:
+1. **`product-understanding/people.csv`** file open karein (yahi **ek single CSV file** dono Pre-Survey aur Post-Survey me use hoti hai).
+2. Usme har participant ka **Full Name** aur **Gmail** is format me daal dein:
 
 ```csv
 Full Name,Gmail
@@ -182,30 +213,33 @@ Aarav Sharma,aarav.sharma@gmail.com
 Priya Verma,priya.verma@gmail.com
 Rahul Singh,rahul.singh@gmail.com
 ```
+*(Important: Header line `Full Name,Gmail` ke neeche kam se kam 1 email row honi chahiye, aur file ko Excel me close kar dein run karne se pehle.)*
 
 ---
 
 ### Step 3 — Run Product Understanding
 
-Open your terminal in the project root and run:
+Terminal open karein aur `product-understanding` folder me jaakar run karein:
 
 ```bash
 cd product-understanding
 
-# Option A: Run Pre-Survey only
+# Option A: Sirf PRE-Survey run karne ke liye
 python pre.py
 
-# Option B: Run Post-Survey only
+# Option B: Sirf POST-Survey run karne ke liye
 python post.py
 
-# Option C: Interactive Menu (recommended — run Pre, Post, or Both sequentially)
+# Option C: Interactive Menu (Recommended — Pre, Post, ya Dono ek sath)
 python run_all.py
 ```
 
-When running `python run_all.py`, choose:
-- `1` → Run **PRE-Survey** only
-- `2` → Run **POST-Survey** only
-- `3` → Run **BOTH** (First PRE-Survey, then automatically POST-Survey)
+Jab aap `python run_all.py` run karenge to terminal me 3 options aayenge:
+- **`1`** → Sirf **PRE-Survey** chalega (`submitted_pre.csv` me save hoga)
+- **`2`** → Sirf **POST-Survey** chalega (`submitted_post.csv` me save hoga)
+- **`3`** → **DONO ek ke baad ek** chalenge (pehle saare participants ka PRE-Survey, phir automatically sabka POST-Survey)
+
+> **Logs:** Pre-Survey ka progress `product-understanding/submitted_pre.csv` me aur Post-Survey ka progress `product-understanding/submitted_post.csv` me save hota hai. Naye Ambassador / naye batch ke liye in dono files ko clear ya delete kar dein.
 
 ---
 
