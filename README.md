@@ -1,115 +1,156 @@
-# 🚀 Google Student Ambassador (GSA) — Form Automation Suite
+# 🚀 Google Student Ambassador (GSA 2026-27) — Form Automation Suite
 
-A clean, config-driven Playwright automation project for **Google Student Ambassador (GSA)** Tally forms — organized into two completely independent folders: **`Product-Trials/`** and **`product-understanding/`**, each with its own **`config.json`** and CSV files.
+A clean, config-driven Playwright automation suite for **Google Student Ambassador (GSA)** Tally forms — cleanly organized into two independent modules: **`Product-Trials/`** and **`product-understanding/`**.
+
+Each folder has its own **`config.json`** (for Ambassador Name, GID, Email, and fixed answers) and its own **CSV file** (for participant names & emails).
 
 ---
 
-## ✨ Key Features
+## 📋 Quick Overview (Kaunsi CSV Kahan Lagani Hai & Kaise Run Karna Hai)
 
-- **100% Independent Folders**:
-  - `Product-Trials/` has its own `config.json`, `producttrialsurvey/people.csv`, and `producttrialfeedback/response.csv`.
-  - `product-understanding/` has its own `config.json` and `people.csv`.
-- **Easy JSON Configuration**: Change Ambassador Name, GID, Email, College, Branch, State, City, ratings, prompts, and fixed options inside each folder's `config.json` — no Python code changes needed!
-- **Smart CSV Loader**: Supports full columns as well as minimal `Full Name, Gmail` rows (missing optional fields fall back to `config.json` defaults).
-- **Auto-Resume & Duplicate Protection**: Each form maintains its own `submitted_*.csv` lockfile so already-submitted emails are automatically skipped.
+| Module | Form | CSV File Location | Config File | Run Command |
+| :--- | :--- | :--- | :--- | :--- |
+| **Product Trials** | **Pre-Survey** | `Product-Trials/producttrialsurvey/people.csv` | `Product-Trials/config.json` | `cd Product-Trials` → `python pre.py` |
+| **Product Trials** | **Participant Feedback** | `Product-Trials/producttrialfeedback/response.csv` | `Product-Trials/config.json` | `cd Product-Trials` → `python main.py` |
+| **Product Understanding** | **Pre-Survey** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python pre.py` |
+| **Product Understanding** | **Post-Survey** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python post.py` |
+| **Product Understanding** | **Both (Pre + Post Menu)** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python run_all.py` |
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-gsa/
+GSA-2026-27/
 ├── Product-Trials/
-│   ├── config.json                 # Ambassador Name, GID, Email & Product-Trials fixed data
+│   ├── config.json                  # Ambassador Name, GID, Email & fixed answers for Product Trials
+│   ├── pre.py                       # Shortcut runner for Pre-Survey
+│   ├── main.py                      # Shortcut runner for Feedback Form
 │   ├── producttrialsurvey/
-│   │   ├── people.csv              # Pre-Survey participant names & emails
-│   │   ├── pre.py                  # Product Trial Pre-Survey automation
-│   │   └── submitted_pre.csv       # Auto-generated log
-│   ├── producttrialfeedback/
-│   │   ├── response.csv            # Feedback participant details
-│   │   ├── main.py                 # Product Trial Feedback automation
-│   │   └── submitted_feedback.csv  # Auto-generated log
-│   ├── pre.py                      # Shortcut: run Pre-Survey from Product-Trials/
-│   └── main.py                     # Shortcut: run Feedback from Product-Trials/
+│   │   ├── people.csv               # 👈 Put Pre-Survey emails here
+│   │   ├── pre.py                   # Pre-Survey automation script
+│   │   └── submitted_pre.csv        # Auto-generated log (prevents duplicates)
+│   └── producttrialfeedback/
+│       ├── response.csv             # 👈 Put Feedback participant details here
+│       ├── main.py                  # Feedback automation script
+│       └── submitted_feedback.csv   # Auto-generated log (prevents duplicates)
 ├── product-understanding/
-│   ├── config.json                 # Ambassador Name, GID, Email & Understanding fixed data
-│   ├── people.csv                  # Product Understanding participant names & emails
-│   ├── pre.py                      # Product Understanding Pre-Survey automation
-│   ├── post.py                     # Product Understanding Post-Survey automation
-│   ├── run_all.py                  # Interactive menu (Pre / Post / Both)
-│   ├── submitted_pre.csv           # Auto-generated log
-│   └── submitted_post.csv          # Auto-generated log
-├── requirements.txt                # Python dependencies
-├── .gitignore                      # Keeps logs & backups out of Git
-└── README.md                       # Project documentation
+│   ├── config.json                  # Ambassador Name, GID, Email & fixed answers for Understanding
+│   ├── people.csv                   # 👈 Put Understanding (Pre & Post) emails here
+│   ├── pre.py                       # Pre-Survey automation script
+│   ├── post.py                      # Post-Survey automation script
+│   ├── run_all.py                   # Interactive menu (1=Pre, 2=Post, 3=Both)
+│   ├── submitted_pre.csv            # Auto-generated log
+│   └── submitted_post.csv           # Auto-generated log
+├── requirements.txt                 # Python dependencies
+├── .gitignore
+└── README.md
 ```
 
 ---
 
-## ⚙️ Installation & Setup
+## ⚙️ Step 0: Installation (First-Time Setup)
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/<your-username>/<your-repo-name>.git
-cd <your-repo-name>
-```
+Make sure **Python 3.10+** is installed on your system.
 
-### 2. Install Dependencies
-Requires **Python 3.10+**:
 ```bash
+# 1. Clone the repository
+git clone https://github.com/<your-username>/GSA-2026-27.git
+cd GSA-2026-27
+
+# 2. Install required packages
 pip install -r requirements.txt
+
+# 3. Install Playwright Chromium browser
 playwright install chromium
 ```
 
 ---
 
-## ▶️ How to Run
+## 🧪 Part 1: Product Trials (`Product-Trials/`)
 
-### 1️⃣ Product Trials (`Product-Trials/`)
+### Step 1 — Configure `Product-Trials/config.json`
+Open **`Product-Trials/config.json`** and update your Ambassador details and fixed form values:
 
-1. Edit **`Product-Trials/config.json`** to set your Ambassador Name, Email, GID, Branch, State, City, and fixed form answers.
-2. Add participant emails:
-   - Pre-Survey: **`Product-Trials/producttrialsurvey/people.csv`**
-   - Feedback Form: **`Product-Trials/producttrialfeedback/response.csv`**
-3. Run:
+```json
+{
+  "ambassador": {
+    "name": "Premjeet",
+    "email": "premjeetrajbhar2@gmail.com",
+    "gid": "733"
+  },
+  "run_settings": {
+    "start_from_person": 1,
+    "max_people": 0,
+    "headless": false,
+    "slow_mo_ms": 30,
+    "max_attempts": 3,
+    "page_timeout_ms": 90000
+  },
+  "defaults": {
+    "college_name": "Kanpur Institute of Technology",
+    "year_of_study": "2nd year",
+    "branch": "Technology",
+    "state": "Uttar Pradesh",
+    "city": "Kanpur",
+    "game_idea_concept": "Vayu-Flow: Streets of Shor - cultural stealth action game.",
+    "gemini_chat_link": "https://gemini.google.com/",
+    "google_doc_link": "https://docs.google.com/",
+    "nano_banana_link": "https://gemini.google.com/"
+  }
+}
+```
+> **Note:** `"max_people": 0` means submit **ALL** rows in the CSV. Change it to a number (e.g., `50`) if you only want to submit the first 50 rows.
+
+---
+
+### Step 2 — CSV Files Kahan Aur Kaise Lagani Hain
+
+#### A) Pre-Survey CSV (`Product-Trials/producttrialsurvey/people.csv`)
+Open **`Product-Trials/producttrialsurvey/people.csv`** and add participant names & emails in this exact format:
+
+```csv
+Full Name,Gmail
+Aarav Sharma,aarav.sharma@gmail.com
+Priya Verma,priya.verma@gmail.com
+Rahul Singh,rahul.singh@gmail.com
+```
+*(Even headerless 2-column format `Aarav Sharma,aarav.sharma@gmail.com` is supported automatically!)*
+
+#### B) Participant Feedback CSV (`Product-Trials/producttrialfeedback/response.csv`)
+Open **`Product-Trials/producttrialfeedback/response.csv`** and paste your participant sheet with these headers:
+
+```csv
+Full Name,College/University Name,College Website,Year of study,Gmail,Phone Number,What is your Game Idea Concept,Share the link to your Gemini chat where you brainstormed your Dream Game,Google Document Link,Nano Banana Generation Link
+Aarav Sharma,Kanpur Institute of Technology,https://kit.ac.in/,2nd,aarav.sharma@gmail.com,9876543210,Vayu-Flow: Streets of Shor,https://gemini.google.com/app/...,https://docs.google.com/document/d/...,https://share.gemini.google/...
+Priya Verma,Kanpur Institute of Technology,https://kit.ac.in/,3rd,priya.verma@gmail.com,9876543211,Skyward Tether,https://gemini.google.com/app/...,https://docs.google.com/document/d/...,https://share.gemini.google/...
+```
+> **Tip:** If any optional column (like Phone, College, Year, Concept, or Links) is blank, the script automatically fills it from `defaults` in `Product-Trials/config.json`.
+
+---
+
+### Step 3 — Run Product Trials
+
+Open your terminal in the project root and run:
+
 ```bash
 cd Product-Trials
 
-# Run Product Trial — Pre-Survey
+# 1. Run Product Trial — Pre-Survey (uses producttrialsurvey/people.csv)
 python pre.py
 
-# Run Product Trial — Participant Feedback
+# 2. Run Product Trial — Participant Feedback (uses producttrialfeedback/response.csv)
 python main.py
 ```
 
----
-
-### 2️⃣ Product Understanding (`product-understanding/`)
-
-1. Edit **`product-understanding/config.json`** to set your Ambassador Name, Email, GID, and survey options.
-2. Add participant names & emails in **`product-understanding/people.csv`**:
-   ```csv
-   Full Name,Gmail
-   Aarav Sharma,aarav.sharma@gmail.com
-   Priya Verma,priya.verma@gmail.com
-   ```
-3. Run:
-```bash
-cd product-understanding
-
-# Run Pre-Survey only
-python pre.py
-
-# Run Post-Survey only
-python post.py
-
-# Interactive menu (Pre, Post, or Both sequentially)
-python run_all.py
-```
+*(You can also `cd Product-Trials/producttrialsurvey` and run `python pre.py`, or `cd Product-Trials/producttrialfeedback` and run `python main.py`.)*
 
 ---
 
-## 🛠️ Example `config.json`
+## 📚 Part 2: Product Understanding (`product-understanding/`)
+
+### Step 1 — Configure `product-understanding/config.json`
+Open **`product-understanding/config.json`** and update your Ambassador GID, Email, Name, and fixed survey answers:
 
 ```json
 {
@@ -128,13 +169,85 @@ python run_all.py
   }
 }
 ```
-> **Tip:** `"max_people": 0` submits **all** rows in the CSV. Set `"headless": true` to run silently without a visible browser window.
+
+---
+
+### Step 2 — CSV File Kahan Aur Kaise Lagani Hai
+
+Open **`product-understanding/people.csv`** (the SAME file is used by both Pre-Survey and Post-Survey!) and add participants in this format:
+
+```csv
+Full Name,Gmail
+Aarav Sharma,aarav.sharma@gmail.com
+Priya Verma,priya.verma@gmail.com
+Rahul Singh,rahul.singh@gmail.com
+```
+
+---
+
+### Step 3 — Run Product Understanding
+
+Open your terminal in the project root and run:
+
+```bash
+cd product-understanding
+
+# Option A: Run Pre-Survey only
+python pre.py
+
+# Option B: Run Post-Survey only
+python post.py
+
+# Option C: Interactive Menu (recommended — run Pre, Post, or Both sequentially)
+python run_all.py
+```
+
+When running `python run_all.py`, choose:
+- `1` → Run **PRE-Survey** only
+- `2` → Run **POST-Survey** only
+- `3` → Run **BOTH** (First PRE-Survey, then automatically POST-Survey)
+
+---
+
+## 💡 How to Prepare Your CSV File from Excel / Google Sheets
+
+1. In **Google Sheets**: `File` → `Download` → **Comma Separated Values (.csv)**.
+2. In **Microsoft Excel**: `File` → `Save As` → **CSV UTF-8 (Comma delimited) (*.csv)**.
+3. Rename the downloaded file and place it in the exact path:
+   - Product Trial Pre-Survey → `Product-Trials/producttrialsurvey/people.csv`
+   - Product Trial Feedback → `Product-Trials/producttrialfeedback/response.csv`
+   - Product Understanding (Pre & Post) → `product-understanding/people.csv`
+4. **Important:** Close the CSV file in Excel before running the script (Excel locks files while open).
+
+---
+
+## 🔄 Auto-Resume & Starting a Fresh Batch
+
+- Every confirmed submission is automatically recorded in its folder's lockfile:
+  - `Product-Trials/producttrialsurvey/submitted_pre.csv`
+  - `Product-Trials/producttrialfeedback/submitted_feedback.csv`
+  - `product-understanding/submitted_pre.csv`
+  - `product-understanding/submitted_post.csv`
+- **If the script stops mid-way**, just run the same command again — already submitted emails are **automatically skipped**.
+- **If you want to submit for a NEW Ambassador or fresh list**, delete (or clear) the `submitted_*.csv` file in that folder, update `config.json` & the CSV file, and run again.
+
+---
+
+## 🛟 Troubleshooting
+
+| Problem | Solution |
+| :--- | :--- |
+| `ValueError: No valid Name + Email rows found` | Make sure your `people.csv` / `response.csv` has participant rows below the header (not just the header line). |
+| `PermissionError` / file locked | Close the CSV file in Microsoft Excel before running Python. |
+| Browser does not launch | Run `playwright install chromium` once in your terminal. |
+| Want to run silently in background | Set `"headless": true` inside the folder's `config.json`. |
+| Want to start from row 25 | Set `"start_from_person": 25` inside `config.json`. |
 
 ---
 
 ## 👨‍💻 Author & Support
 
-For any help, customization, or queries regarding this project, feel free to reach out:
+For any help, customization, or queries regarding this project, feel free to contact:
 
 - **Author:** **Premjeet**
 - **Email:** [premjeetrajbhar2@gmail.com](mailto:premjeetrajbhar2@gmail.com)
@@ -145,4 +258,4 @@ For any help, customization, or queries regarding this project, feel free to rea
 
 ## 📄 Disclaimer
 
-This project is built for educational and event-automation workflow assistance. Please use responsibly in accordance with program guidelines.
+This project is built for educational and event-automation workflow assistance. Please use it responsibly in accordance with program guidelines.
