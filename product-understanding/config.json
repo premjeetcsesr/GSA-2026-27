@@ -1,0 +1,87 @@
+{
+  "ambassador": {
+    "name": "Premjeet",
+    "email": "premjeetrajbhar2@gmail.com",
+    "gid": "733"
+  },
+  "run_settings": {
+    "start_from_person": 1,
+    "max_people": 0,
+    "headless": false,
+    "slow_mo_ms": 30,
+    "max_attempts": 3,
+    "page_timeout_ms": 90000
+  },
+  "product_understanding_pre": {
+    "form_url": "https://productunderstandingpre.geministudentambassador.com/",
+    "exam_platforms": [
+      "Google Gemini",
+      "ChatGPT",
+      "Google Search"
+    ],
+    "study_ai_tools": [
+      "Google Gemini",
+      "AI Mode",
+      "ChatGPT"
+    ],
+    "frequency_options": [
+      "Multiple times a day",
+      "Daily"
+    ],
+    "confidence_rating": "5",
+    "perception_profiles": [
+      {
+        "Gemini": "Very positive",
+        "ChatGPT": "Very positive",
+        "AI Mode": "Very positive",
+        "Claude": "Somewhat positive",
+        "Copilot": "Somewhat positive",
+        "Meta AI": "Somewhat negative",
+        "Perplexity": "Somewhat positive"
+      },
+      {
+        "Gemini": "Very positive",
+        "ChatGPT": "Very positive",
+        "AI Mode": "Somewhat positive",
+        "Claude": "Somewhat positive",
+        "Copilot": "Somewhat positive",
+        "Meta AI": "Somewhat negative",
+        "Perplexity": "Very positive"
+      },
+      {
+        "Gemini": "Very positive",
+        "ChatGPT": "Somewhat positive",
+        "AI Mode": "Very positive",
+        "Claude": "Somewhat positive",
+        "Copilot": "Somewhat negative",
+        "Meta AI": "Very negative",
+        "Perplexity": "Somewhat positive"
+      }
+    ]
+  },
+  "product_understanding_post": {
+    "form_url": "https://productunderstandingpost.geministudentambassador.com/",
+    "know_feature_options": [
+      "Yes, knew and used it",
+      "Yes, knew but never used it",
+      "Yes, knew and used it"
+    ],
+    "useful_part_options": [
+      "All of the above",
+      "Interactive Learning",
+      "Diagnostic Quizzes"
+    ],
+    "useful_exam_options": [
+      "Very useful",
+      "Very useful",
+      "Somewhat useful"
+    ],
+    "future_use_options": [
+      "Definitely",
+      "Definitely",
+      "Maybe"
+    ],
+    "preferred_tool_for_notes": "Google Gemini",
+    "confidence_rating": "5"
+  }
+}
