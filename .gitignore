@@ -6,8 +6,10 @@ __pycache__/
 venv/
 env/
 
-# Submission tracking logs & temporary backups
+# Submission tracking logs, generated certificates & backups
 **/submitted_*.csv
+Certificate/sent_certificates.csv
+Certificate/output/
 *backup*.csv
 people_survey.csv
 *.xlsx

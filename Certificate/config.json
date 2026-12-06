@@ -1,0 +1,58 @@
+{
+  "certificate": {
+    "template_file": "certificate_template.jpg",
+    "date": "06 Dec 2026",
+    "signature_text": "Premjeet",
+    "signature_image": "",
+    "remove_signature_white_bg": true,
+    "output_dir": "output",
+    "attachment_format": "pdf",
+    "layout": {
+      "name": {
+        "x_pct": 0.50,
+        "y_pct": 0.525,
+        "max_width_pct": 0.54,
+        "font_size": 42,
+        "min_font_size": 22,
+        "color": "#1A1A1A",
+        "font_file": "georgiab.ttf"
+      },
+      "date": {
+        "x_pct": 0.1836,
+        "y_pct": 0.842,
+        "max_width_pct": 0.16,
+        "font_size": 20,
+        "min_font_size": 12,
+        "color": "#202124",
+        "font_file": "segoeuib.ttf"
+      },
+      "signature": {
+        "x_pct": 0.8154,
+        "y_pct": 0.842,
+        "max_width_pct": 0.17,
+        "max_height_pct": 0.085,
+        "font_size": 34,
+        "min_font_size": 18,
+        "color": "#0F2B5B",
+        "font_file": "BRUSHSCI.TTF"
+      }
+    }
+  },
+  "data": {
+    "csv_file": "participants.csv",
+    "sent_log_file": "sent_certificates.csv",
+    "start_from_person": 1,
+    "max_people": 0
+  },
+  "email": {
+    "smtp_host": "smtp.gmail.com",
+    "smtp_port": 465,
+    "sender_name": "Premjeet — Google Student Ambassador",
+    "sender_email": "premjeetrajbhar2@gmail.com",
+    "app_password": "YOUR_16_CHAR_GMAIL_APP_PASSWORD",
+    "subject": "🎉 Certificate of Participation for {name} — Game On: Imagine the Impossible",
+    "body_text": "Dear {name},\n\nCongratulations! Thank you for actively participating in the Product Trial (Game On: Imagine the Impossible) organised under the Google Student Ambassador Program 2026.\n\nPlease find your official Certificate of Participation attached to this email.\n\nBest regards,\nPremjeet\nGoogle Student Ambassador",
+    "delay_between_emails_sec": 3,
+    "max_attempts": 3
+  }
+}

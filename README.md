@@ -1,20 +1,21 @@
 # 🚀 Google Student Ambassador (GSA 2026-27) — Form Automation Suite
 
-A clean, config-driven Playwright automation suite for **Google Student Ambassador (GSA)** Tally forms — cleanly organized into two independent modules: **`Product-Trials/`** and **`product-understanding/`**.
+A clean, config-driven Playwright & Pillow automation suite for **Google Student Ambassador (GSA)** workflows — cleanly organized into three independent modules: **`Product-Trials/`**, **`product-understanding/`**, and **`Certificate/`**.
 
-Each folder has its own **`config.json`** (for Ambassador Name, GID, Email, and fixed answers) and its own **CSV file** (for participant names & emails).
+Each folder has its own **`config.json`** (for Ambassador Name, GID, Email, fixed answers, or Certificate settings) and its own **CSV file** (for participant names & emails).
 
 ---
 
 ## 📋 Quick Overview (Kaunsi CSV Kahan Lagani Hai & Kaise Run Karna Hai)
 
-| Module | Form | CSV File Location | Config File | Run Command |
+| Module | Form / Task | CSV File Location | Config File | Run Command |
 | :--- | :--- | :--- | :--- | :--- |
 | **Product Trials** | **Pre-Survey** | `Product-Trials/producttrialsurvey/people.csv` | `Product-Trials/config.json` | `cd Product-Trials` → `python pre.py` |
 | **Product Trials** | **Participant Feedback** | `Product-Trials/producttrialfeedback/response.csv` | `Product-Trials/config.json` | `cd Product-Trials` → `python main.py` |
 | **Product Understanding** | **Pre-Survey** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python pre.py` |
 | **Product Understanding** | **Post-Survey** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python post.py` |
 | **Product Understanding** | **Both (Pre + Post Menu)** | `product-understanding/people.csv` | `product-understanding/config.json` | `cd product-understanding` → `python run_all.py` |
+| **Certificate** | **Generate & Email Certificates** | `Certificate/participants.csv` | `Certificate/config.json` | `cd Certificate` → `python send_certificates.py` |
 
 ---
 
@@ -42,7 +43,14 @@ GSA-2026-27/
 │   ├── run_all.py                   # Interactive menu (1=Pre, 2=Post, 3=Both)
 │   ├── submitted_pre.csv            # Auto-generated log
 │   └── submitted_post.csv           # Auto-generated log
-├── requirements.txt                 # Python dependencies
+├── Certificate/
+│   ├── certificate_template.jpg     # Certificate template image
+│   ├── config.json                  # Fixed Date, Signature, Gmail SMTP & layout settings
+│   ├── participants.csv             # 👈 Put Certificate recipient names & emails here
+│   ├── send_certificates.py         # Certificate generator & 1-by-1 email sender
+│   ├── output/                      # Auto-generated personalized PDF/PNG certificates
+│   └── sent_certificates.csv        # Auto-generated log (prevents duplicate emails)
+├── requirements.txt                 # Python dependencies (playwright, pillow)
 ├── .gitignore
 └── README.md
 ```
@@ -243,6 +251,61 @@ Jab aap `python run_all.py` run karenge to terminal me 3 options aayenge:
 
 ---
 
+## 🎓 Part 3: Certificate Generator & Email Automation (`Certificate/`)
+
+Is module se aap **automatically har participant ke naam ka personalized certificate** generate kar sakte hain (Name CSV se dynamic rahega, **Date aur Signature sabme fixed** rahenge) aur **ek-ek karke sabke Gmail par PDF/PNG certificate send** kar sakte hain!
+
+### Step 1 — Configure `Certificate/config.json`
+Open **`Certificate/config.json`** and update:
+- **`certificate.date`**: Event date (sabhi certificates me same rahegi, e.g., `"06 Dec 2026"`)
+- **`certificate.signature_text`**: Cursive text signature (e.g., `"Premjeet"`), **YA** agar asli PNG/JPG signature lagana ho to file `Certificate/` folder me rakh kar `"signature_image": "signature.png"` set kar dein
+- **`email.sender_email`**: Aapka Gmail address
+- **`email.app_password`**: Aapka **16-character Google App Password**
+
+#### 🔑 Gmail App Password Kaise Banayein (1 Minute):
+1. [Google Account Security](https://myaccount.google.com/security) par jayein aur **2-Step Verification ON** karein.
+2. [Google App Passwords](https://myaccount.google.com/apppasswords) open karein.
+3. App name likhein (e.g. `Certificate Sender`) → **Create** click karein.
+4. Jo **16-letter code** milega, use `Certificate/config.json` me `"app_password"` ke andar paste kar dein.
+> ⚠️ **Security Tip:** Apna real `app_password` kabhi GitHub par push mat kariyega!
+
+---
+
+### Step 2 — CSV File Kahan Aur Kaise Lagani Hai (`Certificate/participants.csv`)
+
+Open **`Certificate/participants.csv`** aur sabhi participants ke **Full Name** aur **Gmail** daal dein:
+
+```csv
+Full Name,Gmail
+Aarav Sharma,aarav.sharma@gmail.com
+Priya Verma,priya.verma@gmail.com
+Rahul Singh,rahul.singh@gmail.com
+```
+*(Har student ko sirf aur sirf uske apne naam ka certificate uske apne Gmail par alag email thread me jayega!)*
+
+---
+
+### Step 3 — Run Certificate Automation
+
+Terminal open karein aur `Certificate` folder me jaakar run karein:
+
+```bash
+cd Certificate
+
+# Option A: Interactive Menu (Recommended)
+python send_certificates.py
+
+# Option B: Direct Commands
+python send_certificates.py --preview "Aarav Sharma"   # 1. Sample preview check karne ke liye (output/ me)
+python send_certificates.py --generate-only            # 2. Sirf sabke PDF certificates generate karne ke liye
+python send_certificates.py --send                     # 3. Generate karke 1-by-1 sabke email par send karne ke liye
+python send_certificates.py --reset-log                # 4. Naye batch ke liye sent_certificates.csv reset karne ke liye
+```
+
+> **Auto-Resume:** Har successfully sent email `Certificate/sent_certificates.csv` me record hota hai — agar internet ya script beech me ruk jaye to dubara `--send` chalane par already sent participants skip ho jayenge.
+
+---
+
 ## 💡 How to Prepare Your CSV File from Excel / Google Sheets
 
 1. In **Google Sheets**: `File` → `Download` → **Comma Separated Values (.csv)**.
@@ -251,6 +314,7 @@ Jab aap `python run_all.py` run karenge to terminal me 3 options aayenge:
    - Product Trial Pre-Survey → `Product-Trials/producttrialsurvey/people.csv`
    - Product Trial Feedback → `Product-Trials/producttrialfeedback/response.csv`
    - Product Understanding (Pre & Post) → `product-understanding/people.csv`
+   - Certificate Generator & Email Sender → `Certificate/participants.csv`
 4. **Important:** Close the CSV file in Excel before running the script (Excel locks files while open).
 
 ---
