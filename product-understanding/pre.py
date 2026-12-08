@@ -17,6 +17,58 @@ CONFIG_FILE = BASE_DIR / "config.json"
 DEFAULT_CSV_FILE = BASE_DIR / "people.csv"
 LOCK_FILE = BASE_DIR / "submitted_pre.csv"
 
+# December Pre-Survey exact radio choice IDs
+PRESENTATION_TOOL_IDS = {
+    "google slides": "choice_340d6274-7f84-4118-a425-113f1730ec39",
+    "powerpoint": "choice_e71aec66-18a2-47ce-a8d5-c203f44a4382",
+    "canva": "choice_48d0cc7a-1924-4b3c-bf80-ab6a80952736",
+    "keynote": "choice_91f3d506-234b-4122-b3f7-4359bfdffc9f",
+    "other": "choice_10ae7c6c-95b0-491c-bf84-9c638b237d42",
+}
+
+DOCUMENT_TOOL_IDS = {
+    "google docs": "choice_bd9a8274-f59f-4ad2-9588-accb09f39b31",
+    "microsoft word": "choice_f730e4de-8623-4534-bb8c-3f117fb1eac6",
+    "notion": "choice_e852a187-8d3d-420e-8b7c-7d12a1548c0c",
+    "other": "choice_afff092a-8597-4b71-a293-339155e2d666",
+}
+
+EMAIL_APP_IDS = {
+    "gmail": "choice_55185a00-afb5-46e7-88f6-5b8360448d9d",
+    "outlook": "choice_bb611e68-1380-4a0a-9c9c-c41c541963ee",
+    "other": "choice_d70092b9-4aa3-41eb-b50d-45104ff9a00a",
+}
+
+MOST_TIME_IDS = {
+    "making a presentation": "choice_35282b08-b34d-42d9-b7ea-5ddce3c563b5",
+    "writing an email to a professor or recruite": "choice_83b8ee04-180d-43da-9f28-5de636b5522f",
+    "writing an email to a professor or recruiter": "choice_83b8ee04-180d-43da-9f28-5de636b5522f",
+    "writing an assignment or report": "choice_153720d8-bf97-47bc-9ccd-86380e4444c5",
+}
+
+FIRST_DRAFT_IDS = {
+    "start from scratch": "choice_b900eae5-d518-4d2c-bf2a-2c308e0dc426",
+    "use a template": "choice_4bae13f7-2b57-41cd-b80e-b08be54512fd",
+    "ask an ai chatbot and paste the answer in": "choice_bf4c0511-5091-41e6-9bd4-21ca21e1d191",
+    "ask a friend or senior": "choice_da83437b-afd8-4397-95bc-00bc1ddf164e",
+    "other": "choice_51cbb3b1-1134-4197-b9d6-de69ad14bd92",
+}
+
+USED_AI_WORKSPACE_IDS = {
+    "yes, regularly": "choice_bfb87193-b60e-4038-9c8f-17bf0caa6090",
+    "tried it once or twice": "choice_78addfa4-4385-4c25-8b55-1f4d20def5ba",
+    "didn't know it was possible": "choice_b538dc27-cefc-4f1b-ab60-c45101c03ece",
+}
+
+MATRIX_ROWS = ["AI Mode", "Gemini", "Claude", "Copilot", "Meta AI", "ChatGPT", "Perplexity"]
+MATRIX_COLS = [
+    "very positive",
+    "somewhat positive",
+    "somewhat negative",
+    "very negative",
+    "don't know / have not used",
+]
+
 
 def clean_str(val: object) -> str:
     return " ".join(str(val or "").strip().split())
@@ -141,62 +193,117 @@ def safe_click_radio(locator: Locator) -> None:
         locator.check(force=True)
 
 
-def safe_check_box(locator: Locator) -> None:
-    locator.scroll_into_view_if_needed()
-    if not locator.is_checked():
-        try:
-            locator.click(force=True)
-            if not locator.is_checked():
-                locator.check(force=True)
-        except Exception:
-            locator.check(force=True)
+def select_multi_by_id(page: Page, block_id: str, values: list[str]) -> None:
+    block = page.locator(f'.tally-block:has([id="{block_id}"])')
+    container = block.locator('div[data-sentry-component="MultiCustomSelect"]')
+    container.scroll_into_view_if_needed()
+    container.click()
+    page.wait_for_timeout(250)
+
+    for val in values:
+        opt = page.locator(f'[role="option"]:has-text("{val}")').first
+        if opt.count() > 0:
+            opt.click()
+            page.wait_for_timeout(200)
+
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(200)
+
+
+def _pick_radio(page: Page, options: list[str], id_map: dict[str, str], index: int, default_key: str) -> None:
+    choice = str(options[(index - 1) % len(options)]).strip().lower() if options else default_key
+    rid = id_map.get(choice, id_map[default_key])
+    safe_click_radio(page.locator(f'[id="{rid}"]'))
 
 
 def fill_pre_form(page: Page, name: str, email: str, index: int, config: dict) -> None:
     amb = config.get("ambassador", {})
     form_cfg = config.get("product_understanding_pre", {})
 
-    exam_platforms = form_cfg.get("exam_platforms", ["Google Gemini", "ChatGPT", "Google Search"])
-    study_ai_tools = form_cfg.get("study_ai_tools", ["Google Gemini", "AI Mode", "ChatGPT"])
-    freq_options = form_cfg.get("frequency_options", ["Multiple times a day", "Daily"])
-    confidence = str(form_cfg.get("confidence_rating", "5"))
+    # 1. Basic fields (December exact input IDs)
+    page.locator('[id="ccaf6a1f-cb9a-4e47-94bf-50b6b7121771"]').fill(name)
+    page.locator('[id="28253151-101f-4027-bdaf-3bd3073e9bcf"]').fill(email)
+    page.locator('[id="5d8c2b60-98a7-4f72-a0fd-bec890c3f7c2"]').fill(str(amb.get("gid", "")))
+    page.locator('[id="e4cdf47e-5095-409f-917b-de5ba1051ef5"]').fill(str(amb.get("email", "")))
+
+    # 2. Q1: Which tool do you use most to make presentations?
+    _pick_radio(
+        page,
+        form_cfg.get("presentation_tool_options", ["Google Slides", "PowerPoint", "Canva"]),
+        PRESENTATION_TOOL_IDS,
+        index,
+        "google slides",
+    )
+
+    # 3. Q2: Which tool do you use most to write documents?
+    _pick_radio(
+        page,
+        form_cfg.get("document_tool_options", ["Google Docs", "Microsoft Word"]),
+        DOCUMENT_TOOL_IDS,
+        index,
+        "google docs",
+    )
+
+    # 4. Q3: Which email app do you use most?
+    _pick_radio(
+        page,
+        form_cfg.get("email_app_options", ["Gmail"]),
+        EMAIL_APP_IDS,
+        index,
+        "gmail",
+    )
+
+    # 5. Q4: Which of these takes you the most time?
+    _pick_radio(
+        page,
+        form_cfg.get("most_time_options", ["Making a presentation", "Writing an assignment or report"]),
+        MOST_TIME_IDS,
+        index,
+        "making a presentation",
+    )
+
+    # 6. Q5: What do you usually do when you need a first draft?
+    _pick_radio(
+        page,
+        form_cfg.get("first_draft_options", ["Ask an AI chatbot and paste the answer in", "Use a template"]),
+        FIRST_DRAFT_IDS,
+        index,
+        "ask an ai chatbot and paste the answer in",
+    )
+
+    # 7. Q6: Have you used AI inside Slides, Gmail or Docs before?
+    _pick_radio(
+        page,
+        form_cfg.get("used_ai_in_workspace_options", ["Tried it once or twice", "Yes, regularly"]),
+        USED_AI_WORKSPACE_IDS,
+        index,
+        "tried it once or twice",
+    )
+
+    # 8. Q7: Which of these features have you used before? (Multi-Select)
+    features = form_cfg.get(
+        "features_used_before",
+        ["Help me create in Google Slides", "Help me write in Gmail", "Help me write in Google Docs"],
+    )
+    if isinstance(features, str):
+        features = [features]
+    select_multi_by_id(page, "a982a344-02dd-4e3c-af67-dc77f1ac97a8", features)
+
+    # 9. Q8: Confidence scale 1-5
+    confidence = str(form_cfg.get("confidence_rating", "5")).strip()
+    if confidence not in ("1", "2", "3", "4", "5"):
+        confidence = "5"
+    safe_click_radio(page.locator(f'[id="number_8d6a54bc-2bf1-45d3-9ebc-03d45447140e_{confidence}"]'))
+
+    # 10. Q9: Perception Matrix (7 rows x 5 cols)
     profiles = form_cfg.get("perception_profiles", [])
-
-    freq_choice = freq_options[(index - 1) % len(freq_options)]
-
-    # 1. Basic fields
-    page.get_by_label("Full Name", exact=False).first.fill(name)
-    page.get_by_label("Registered Gmail ID", exact=False).first.fill(email)
-    page.get_by_label("Ambassador's GID", exact=False).first.fill(str(amb.get("gid", "")))
-    page.get_by_label("Ambassador's Email ID", exact=False).first.fill(str(amb.get("email", "")))
-
-    # 2. Online platforms (checkboxes)
-    platform_group = page.get_by_role("group", name="Which online platform(s) do you rely on most", exact=False)
-    platform_group.scroll_into_view_if_needed()
-    for plat in exam_platforms:
-        safe_check_box(platform_group.get_by_role("checkbox", name=plat, exact=False).first)
-
-    # 3. AI tools for studying (checkboxes)
-    study_group = page.get_by_role("group", name="Among the following AI tools, which have you used", exact=False)
-    study_group.scroll_into_view_if_needed()
-    for tool in study_ai_tools:
-        safe_check_box(study_group.get_by_role("checkbox", name=tool, exact=False).first)
-
-    # 4. Frequency radio
-    freq_group = page.get_by_role("group", name="How frequently do you use AI tools", exact=False)
-    freq_group.scroll_into_view_if_needed()
-    safe_click_radio(freq_group.get_by_role("radio", name=freq_choice, exact=False).first)
-
-    # 5. Confidence scale
-    safe_click_radio(page.locator(f"input[type='radio'][value='{confidence}']").first)
-
-    # 6. Perception Matrix
     if profiles:
         current_profile = profiles[(index - 1) % len(profiles)]
-        for tool_name, rating_text in current_profile.items():
-            matrix_radio = page.get_by_role("radio", name=f"{tool_name}, {rating_text}", exact=True)
-            if matrix_radio.count() > 0:
-                safe_click_radio(matrix_radio.first)
+        for row_idx, tool_name in enumerate(MATRIX_ROWS, start=1):
+            rating = str(current_profile.get(tool_name, "Very positive")).strip().lower()
+            col_idx = MATRIX_COLS.index(rating) if rating in MATRIX_COLS else 0
+            tr = page.locator("table tr").nth(row_idx)
+            safe_click_radio(tr.locator('input[type="radio"]').nth(col_idx))
 
 
 def run_pre_survey(
@@ -253,7 +360,7 @@ def run_pre_survey(
                     page = None
                     try:
                         page = context.new_page()
-                        page.goto(form_url, wait_until="commit", timeout=timeout_ms)
+                        page.goto(form_url, wait_until="load", timeout=timeout_ms)
                         page.wait_for_selector("button:has-text('Submit')", timeout=timeout_ms)
                         page.wait_for_timeout(300)
 
