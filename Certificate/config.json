@@ -49,7 +49,7 @@
     "smtp_port": 465,
     "sender_name": "Premjeet — Google Student Ambassador",
     "sender_email": "premjeetrajbhar2@gmail.com",
-    "app_password": "sjks brlu ryke bard",
+    "app_password": "your password",
     "subject": "🎉 Certificate of Participation for {name} — Game On: Imagine the Impossible",
     "body_text": "Dear {name},\n\nCongratulations! Thank you for actively participating in the Product Trial (Game On: Imagine the Impossible) organised under the Google Student Ambassador Program 2026.\n\nPlease find your official Certificate of Participation attached to this email.\n\nBest regards,\nPremjeet\nGoogle Student Ambassador",
     "delay_between_emails_sec": 3,
