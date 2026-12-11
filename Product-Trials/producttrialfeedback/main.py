@@ -18,37 +18,27 @@ CONFIG_FILE = TRIALS_DIR / "config.json"
 DEFAULT_CSV_FILE = BASE_DIR / "response.csv"
 LOCK_FILE = BASE_DIR / "submitted_feedback.csv"
 
+# December Product Trial Feedback exact radio IDs
 YEAR_CHOICE_MAP = {
-    "1st": "choice_0951b1ff-4e7d-4ee8-9f32-c92b7f53e694",
-    "1": "choice_0951b1ff-4e7d-4ee8-9f32-c92b7f53e694",
-    "2nd": "choice_6cd470bd-ff5a-4f6c-a3d9-172ef907066b",
-    "2": "choice_6cd470bd-ff5a-4f6c-a3d9-172ef907066b",
-    "3rd": "choice_7353bbeb-bf60-4f41-a807-09b8a51c901b",
-    "3": "choice_7353bbeb-bf60-4f41-a807-09b8a51c901b",
-    "4th": "choice_17ed1849-9601-42c9-bee9-84748b97ef7a",
-    "4": "choice_17ed1849-9601-42c9-bee9-84748b97ef7a",
-    "5th": "choice_9eb3cc53-5ff1-44ee-b312-6451cefba5bf",
-    "5": "choice_9eb3cc53-5ff1-44ee-b312-6451cefba5bf",
-}
-
-GPA_AWARENESS_MAP = {
-    "yes": "choice_70c6b9a9-74c8-479d-aa63-5beb36c01ea3",
-    "no": "choice_9d2cbc12-33f7-44c7-8401-0d2f8f88a23e",
-}
-
-GPA_REGISTRATION_MAP = {
-    "yes": "choice_1b5de9f0-19fb-496a-9a95-623dec0b3b9b",
-    "no": "choice_4114f686-4d29-450c-8c57-25f8f8c3167a",
-    "planning to register": "choice_f10ecfd0-8307-4297-af8e-b5f33a41ee69",
+    "1st": "choice_64d4d436-701c-492a-ba1d-f790806e7f99",
+    "1": "choice_64d4d436-701c-492a-ba1d-f790806e7f99",
+    "2nd": "choice_5f65dc69-0f54-43fa-9126-2691883cd100",
+    "2": "choice_5f65dc69-0f54-43fa-9126-2691883cd100",
+    "3rd": "choice_57e15ade-ef2e-4aea-8eed-aa673a69aac8",
+    "3": "choice_57e15ade-ef2e-4aea-8eed-aa673a69aac8",
+    "4th": "choice_96a7ea1c-3eec-44dc-9429-733579c1f74d",
+    "4": "choice_96a7ea1c-3eec-44dc-9429-733579c1f74d",
+    "5th": "choice_4fb38028-78ea-41dc-a7ee-57ec53db1ea4",
+    "5": "choice_4fb38028-78ea-41dc-a7ee-57ec53db1ea4",
 }
 
 PREFERRED_TOOL_MAP = {
-    "gemini": "choice_c287bf26-7ca5-4e1a-8957-094c4667f96e",
-    "chatgpt": "choice_90e254df-b4a1-48ea-8775-435166b8dd6c",
-    "claude": "choice_6566235b-c26f-4893-b038-30d2331dbdc6",
-    "copilot": "choice_c6190158-e756-4140-a1a9-b4d5716bc589",
-    "meta ai": "choice_e89dae58-845c-4fa0-a3e6-dfed67e7520d",
-    "perplexity": "choice_064034f7-929b-4068-b047-ec6dc39877ca",
+    "gemini": "choice_9e8cc4ca-2582-4a87-8e42-8c12538d5292",
+    "chatgpt": "choice_6f18b279-e82e-43ae-ab33-c8f08df1a28a",
+    "claude": "choice_9a25dde0-89d7-4de3-8a27-a5f05f93dde6",
+    "copilot": "choice_944cdb02-5d84-4088-9920-2e7bc8a00a2f",
+    "meta ai": "choice_ee7bb5db-687a-4b9f-a2ec-de518cf0556a",
+    "perplexity": "choice_8bbdc011-6aed-4865-bab9-5305301b12f6",
 }
 
 
@@ -98,6 +88,7 @@ def load_people(config: dict, csv_override: str | Path | None = None) -> list[di
         raise FileNotFoundError(f"CSV file not found at: {csv_path}")
 
     defaults = config.get("defaults", {})
+    form_cfg = config.get("product_trial_feedback", {})
     max_people = int(config.get("run_settings", {}).get("max_people", 0) or 0)
 
     with csv_path.open("r", encoding="utf-8-sig", newline="") as f:
@@ -110,6 +101,8 @@ def load_people(config: dict, csv_override: str | Path | None = None) -> list[di
     has_header = not any("@" in c for c in first_row)
     people: list[dict[str, str]] = []
 
+    fixed_chat = form_cfg.get("gemini_2027_chat_link", "https://gemini.google.com/app/a4003e6a47222842")
+
     if has_header:
         headers = first_row
         name_col = _find_col(headers, ["Full Name", "Name", "Student Name", "Participant Name"])
@@ -119,17 +112,9 @@ def load_people(config: dict, csv_override: str | Path | None = None) -> list[di
             headers, ["College/University Name", "College / University Name", "College Name", "College"]
         )
         year_col = _find_col(headers, ["Year of study", "Year of Study", "Year"])
-        concept_col = _find_col(headers, ["What is your Game Idea Concept", "Game Idea Concept", "Concept"])
-        chat_col = _find_col(
-            headers,
-            [
-                "Share the link to your Gemini chat where you brainstormed your Dream Game",
-                "Gemini Brainstorming Link",
-                "Gemini Chat Link",
-            ],
-        )
         doc_col = _find_col(headers, ["Google Document Link", "Google Doc Link", "Doc Link"])
         nano_col = _find_col(headers, ["Nano Banana Generation Link", "Nano Banana Link", "Nano Link"])
+        lyria_col = _find_col(headers, ["Your Lyria Track Link", "Lyria Track Link", "Lyria Link"])
 
         if not name_col or not email_col:
             raise ValueError(f"Could not find Name and Email/Gmail columns in {csv_path}")
@@ -145,9 +130,6 @@ def load_people(config: dict, csv_override: str | Path | None = None) -> list[di
                 continue
 
             idx = len(people)
-            chat_link = (clean_str(row_dict.get(chat_col, "")) if chat_col else "") or defaults.get(
-                "gemini_chat_link", "https://gemini.google.com/"
-            )
             people.append(
                 {
                     "Full Name": name,
@@ -159,16 +141,18 @@ def load_people(config: dict, csv_override: str | Path | None = None) -> list[di
                     or defaults.get("college_name", "Kanpur Institute of Technology"),
                     "Year of study": (clean_str(row_dict.get(year_col, "")) if year_col else "")
                     or defaults.get("year_of_study", "2nd year"),
-                    "Game Idea Concept": (clean_str(row_dict.get(concept_col, "")) if concept_col else "")
-                    or defaults.get("game_idea_concept", "Vayu-Flow: Streets of Shor"),
-                    "Gemini Chat Link": chat_link,
                     "Google Document Link": (clean_str(row_dict.get(doc_col, "")) if doc_col else "")
                     or defaults.get("google_doc_link", "https://docs.google.com/"),
                     "Nano Banana Generation Link": (
                         clean_str(row_dict.get(nano_col, "")) if nano_col else ""
                     )
                     or defaults.get("nano_banana_link", "")
-                    or chat_link,
+                    or fixed_chat,
+                    "Lyria Track Link": (
+                        clean_str(row_dict.get(lyria_col, "")) if lyria_col else ""
+                    )
+                    or defaults.get("lyria_track_link", "")
+                    or fixed_chat,
                 }
             )
             if max_people > 0 and len(people) >= max_people:
@@ -187,7 +171,6 @@ def load_people(config: dict, csv_override: str | Path | None = None) -> list[di
             if not name or "@" not in email:
                 continue
             idx = len(people)
-            chat_link = defaults.get("gemini_chat_link", "https://gemini.google.com/")
             people.append(
                 {
                     "Full Name": name,
@@ -195,10 +178,9 @@ def load_people(config: dict, csv_override: str | Path | None = None) -> list[di
                     "Phone Number": clean_phone("", idx),
                     "College/University Name": defaults.get("college_name", "Kanpur Institute of Technology"),
                     "Year of study": defaults.get("year_of_study", "2nd year"),
-                    "Game Idea Concept": defaults.get("game_idea_concept", "Vayu-Flow: Streets of Shor"),
-                    "Gemini Chat Link": chat_link,
                     "Google Document Link": defaults.get("google_doc_link", "https://docs.google.com/"),
-                    "Nano Banana Generation Link": defaults.get("nano_banana_link", "") or chat_link,
+                    "Nano Banana Generation Link": defaults.get("nano_banana_link", "") or fixed_chat,
+                    "Lyria Track Link": defaults.get("lyria_track_link", "") or fixed_chat,
                 }
             )
             if max_people > 0 and len(people) >= max_people:
@@ -285,13 +267,11 @@ def fill_person(page: Page, person: dict[str, str], index: int, config: dict) ->
     defaults = config.get("defaults", {})
     form_cfg = config.get("product_trial_feedback", {})
 
-    # 1. Personal Details
-    page.locator('[id="76ba9e78-cc3c-4359-aa8a-1c4e6e0b73aa"]').fill(person["Full Name"])
-    page.locator('[id="e76f3050-2b05-4031-927e-186e12556f0a"]').fill(person["Gmail"])
-    page.locator('[id="1c7251e9-a902-4b61-8e81-9d39d40772fa"]').fill(person["Phone Number"])
-    page.locator('[id="8fc5ce3f-8f13-423b-b0a2-433953b42a2e"]').fill(
-        person["College/University Name"]
-    )
+    # 1. 👤 Your Details
+    page.locator('[id="145f3467-8249-4ed9-9927-522e1942177a"]').fill(person["Full Name"])
+    page.locator('[id="cd91b330-b6fc-421c-b8f7-943710f6c03d"]').fill(person["Gmail"])
+    page.locator('[id="c9a2d7e2-d055-4a1e-9a6d-8111c7a4677e"]').fill(person["Phone Number"])
+    page.locator('[id="ce923a61-dfd1-4a2c-a0cb-4e98a4ca1010"]').fill(person["College/University Name"])
 
     # 2. Year of Study Radio
     raw_yr = str(person.get("Year of study", "")).lower().replace("year", "").strip()
@@ -299,57 +279,76 @@ def fill_person(page: Page, person: dict[str, str], index: int, config: dict) ->
     safe_click_radio(page.locator(f'[id="{choice_id}"]'))
 
     # 3. Branch / Major, State & City
-    select_dropdown_by_id(page, "143da216-5a7e-4cf7-9dcc-d499c1bca832", defaults.get("branch", "Technology"))
-    select_dropdown_by_id(page, "14d72cc3-2255-4b3d-95cd-b65918c1937e", defaults.get("state", "Uttar Pradesh"))
-    page.locator('[id="329c11f6-1e53-435a-aa68-e82584a2c894"]').fill(defaults.get("city", "Kanpur"))
+    select_dropdown_by_id(page, "420c3f71-ba5d-4efa-a719-ac57e926ac65", defaults.get("branch", "Technology"))
+    select_dropdown_by_id(page, "ddd9c8d4-270b-461d-8ff1-18dcbf011675", defaults.get("state", "Uttar Pradesh"))
+    page.locator('[id="9568fff4-8865-4921-b084-72f17a622f3c"]').fill(defaults.get("city", "Kanpur"))
 
-    # 4. Ambassador Details
-    page.locator('[id="65b6f4c3-0e89-483a-b36c-0d94b4d2c8d8"]').fill(str(amb.get("name", "")))
-    page.locator('[id="d24fd36a-d49f-4d66-827a-a0f9a9b8809a"]').fill(str(amb.get("email", "")))
-    page.locator('[id="92300904-304b-4acc-ae50-38ede9edda86"]').fill(str(amb.get("gid", "")))
+    # 4. 🎓 Ambassador Details
+    page.locator('[id="4c709ded-3fc8-4f66-8c54-e83def31b71f"]').fill(str(amb.get("name", "")))
+    page.locator('[id="1dad6f3b-62a6-401f-a14d-6fcb77ab20d6"]').fill(str(amb.get("email", "")))
+    page.locator('[id="caf81d3f-9497-4867-bf58-5ce43882eb54"]').fill(str(amb.get("gid", "")))
 
-    # 5. Textareas
-    ta_pairs = [
-        ("59aac4c9-4436-406d-a1cd-17ec0f55175b", person["Game Idea Concept"]),
-        ("468becef-ca0b-45d5-b697-0e9aa9c82aae", form_cfg.get("nano_prompt", "")),
-        ("95b55d95-2404-4a73-a2e8-944e3ce18f8b", form_cfg.get("follow_up_prompts", "not used follow up prompts")),
-        ("bdcd2698-a915-484c-85e4-3dfaa126eb2b", form_cfg.get("win", "")),
-        ("6fe83245-abbe-4046-821a-68a130529c3d", form_cfg.get("friction", "")),
-        ("35e6337d-2341-49c5-b66d-c3a9d906db25", form_cfg.get("the_idea", "")),
-        ("f2042a4d-b3cf-4e81-bdcd-6bf3e9dd726d", form_cfg.get("tool_usage", "")),
-    ]
-    for tid, tval in ta_pairs:
-        page.locator(f'[id="{tid}"]').fill(str(tval))
+    # 5. 📌 Your 2027 Plan (FIXED from config.json for all participants)
+    plan_areas = form_cfg.get("plan_2027_areas", ["Study"])
+    if isinstance(plan_areas, str):
+        plan_areas = [plan_areas]
+    select_multi_by_id(page, "78bbd68e-2dee-427a-9eee-3e8e0ceece04", plan_areas)
 
-    # 6. Links
-    page.locator('[id="6fedf1b5-962d-4769-8927-d24d97f28d0f"]').fill(person["Gemini Chat Link"])
-    page.locator('[id="5cbf85c2-9569-468a-be18-38332d18faf3"]').fill(person["Google Document Link"])
-    page.locator('[id="9ab87242-dd0c-423a-a7b5-a78984955377"]').fill(person["Nano Banana Generation Link"])
+    page.locator('[id="380a5cf6-3be2-4f4d-9d2a-f6c5d5aca94d"]').fill(
+        str(form_cfg.get("plan_2027_motto", "Dream Big. Plan Smart. Stay Consistent. Achieve More."))
+    )
+    page.locator('[id="87633efd-46d1-452f-aae5-c7c27ccdc0c3"]').fill(
+        str(form_cfg.get("plan_2027_description", ""))
+    )
+    page.locator('[id="317e1e37-6571-448c-ac27-544b5ceb12c3"]').fill(
+        str(form_cfg.get("gemini_2027_chat_link", "https://gemini.google.com/app/a4003e6a47222842"))
+    )
 
-    # 7. Tools You Used Tonight (Multi-select)
-    tools_used = form_cfg.get("tools_used", ["Gemini Chat", "Gemini Advanced"])
+    # 6. Google Doc, Nano Banana & Lyria Prompts + Links
+    page.locator('[id="8c4937ab-0815-4280-b522-8e0c19563952"]').fill(person["Google Document Link"])
+    page.locator('[id="42889cde-31b1-44b9-abb9-864fc3579db5"]').fill(str(form_cfg.get("nano_prompt", "")))
+    page.locator('[id="34a4cfe6-26f8-4010-8271-d73aa9801264"]').fill(person["Nano Banana Generation Link"])
+    page.locator('[id="29d13544-9753-4d22-bd85-d49669bedd8d"]').fill(str(form_cfg.get("follow_up_prompts", "")))
+    page.locator('[id="6e0d96c1-1db1-4d9d-8c45-cee956e9e4e0"]').fill(str(form_cfg.get("lyria_prompt", "")))
+    page.locator('[id="bc09f4c2-8ad7-4072-993d-aaf3d7479b28"]').fill(person["Lyria Track Link"])
+
+    # 7. Build Reflections
+    page.locator('[id="a35da5e0-1f49-4d4e-90c7-ab6736997db1"]').fill(str(form_cfg.get("win", "")))
+    page.locator('[id="744071dd-8b22-4a97-91c0-c14f39270867"]').fill(str(form_cfg.get("friction", "")))
+    page.locator('[id="5ad34402-0695-4569-8c90-ca909fc52142"]').fill(str(form_cfg.get("the_idea", "")))
+
+    # 8. 🔗 Tools You Used Tonight (Multi-select + Textarea)
+    tools_used = form_cfg.get("tools_used", ["Gemini Chat", "Gemini Advanced", "Lyria"])
     if isinstance(tools_used, str):
         tools_used = [tools_used]
-    select_multi_by_id(page, "d2533114-2b2a-443f-a5a3-278e36aae6fe", tools_used)
+    select_multi_by_id(page, "e97c0e42-b9fd-412f-bec3-0ddb2e30173e", tools_used)
+    page.locator('[id="1b41422a-9605-42dd-8d88-e8121b317398"]').fill(str(form_cfg.get("tool_usage", "")))
 
-    # 8. GPA Awareness & Registration
-    gpa_aware = str(form_cfg.get("gpa_awareness", "Yes")).strip().lower()
-    gpa_reg = str(form_cfg.get("gpa_registration", "Yes")).strip().lower()
-    safe_click_radio(page.locator(f'[id="{GPA_AWARENESS_MAP.get(gpa_aware, GPA_AWARENESS_MAP["yes"])}"]'))
-    safe_click_radio(page.locator(f'[id="{GPA_REGISTRATION_MAP.get(gpa_reg, GPA_REGISTRATION_MAP["yes"])}"]'))
-
-    # 9. Nano Banana Dropdowns
+    # 9. 🔬 Nano Banana & Lyria Deep Dive (6 Dropdowns)
     select_dropdown_by_id(
-        page, "172fa636-4579-49bf-93c2-fb9e01209fa1", form_cfg.get("nano_used_before", "Never heard of it")
+        page, "c1befae3-2a3b-4992-bfff-95cd7da4eaa1", form_cfg.get("nano_used_before", "Never heard of it")
     )
     select_dropdown_by_id(
-        page, "2fdaddb3-6ff8-4bc3-a0f1-35818399ff62", form_cfg.get("first_output_usability", "Worked well right away")
+        page, "b8446dc9-c133-49f7-a4c0-2dc649f0bda7", form_cfg.get("lyria_used_before", "Never heard of it")
     )
     select_dropdown_by_id(
-        page, "f27c1286-7444-41a1-924d-ee899ef5f0b6", form_cfg.get("iterations", "1–2")
+        page,
+        "b24ca0dd-bf94-4cec-a9aa-115fd2f1ddc4",
+        form_cfg.get("nano_first_output_usability", "Worked well right away"),
+    )
+    select_dropdown_by_id(
+        page,
+        "abd107d6-531b-40d0-ad94-d9629b8248bc",
+        form_cfg.get("lyria_first_output_usability", "Worked well right away"),
+    )
+    select_dropdown_by_id(
+        page, "307794d4-2541-43ff-9550-8deea0e3a70e", form_cfg.get("nano_iterations", "1–2")
+    )
+    select_dropdown_by_id(
+        page, "6af75020-b9d2-4c82-a47a-96f7709bab43", form_cfg.get("lyria_iterations", "1–2")
     )
 
-    # 10. Perception Matrix
+    # 10. Perception Matrix (6x4)
     profiles = form_cfg.get("perception_profiles", [[0, 0, 1, 1, 2, 0], [0, 1, 1, 1, 3, 1], [0, 0, 0, 1, 2, 1]])
     profile = profiles[(index - 1) % len(profiles)]
     for row_idx, col_idx in enumerate(profile, start=1):
@@ -362,14 +361,14 @@ def fill_person(page: Page, person: dict[str, str], index: int, config: dict) ->
     pref_id = PREFERRED_TOOL_MAP.get(pref_name, PREFERRED_TOOL_MAP["gemini"])
     safe_click_radio(page.locator(f'[id="{pref_id}"]'))
 
-    # 12. Star Ratings
+    # 12. 📊 Star Ratings (5, 5, 10)
     stars = form_cfg.get("star_ratings", [5, 5, 10])
     r1 = max(1, min(5, int(stars[0]))) if len(stars) > 0 else 5
     r2 = max(1, min(5, int(stars[1]))) if len(stars) > 1 else 5
     r3 = max(1, min(10, int(stars[2]))) if len(stars) > 2 else 10
-    safe_click_radio(page.locator(f'[id="star_7267e950-c3d8-4911-9136-9e2899992ba3_{r1}"]'))
-    safe_click_radio(page.locator(f'[id="star_b707a1e9-22fb-4d2c-a4d6-4e71ed65c976_{r2}"]'))
-    safe_click_radio(page.locator(f'[id="star_3d9313c2-474b-4c6f-bc8b-c489405affc0_{r3}"]'))
+    safe_click_radio(page.locator(f'[id="star_972a63cc-b1b7-4572-a614-55c87a224b47_{r1}"]'))
+    safe_click_radio(page.locator(f'[id="star_ba459f7f-1fb6-41b4-bc5c-8b9ca228d8d1_{r2}"]'))
+    safe_click_radio(page.locator(f'[id="star_69585eef-0aa9-448f-9f26-a54a30823d9e_{r3}"]'))
 
 
 def submit_people(
@@ -396,7 +395,7 @@ def submit_people(
     submitted_emails = load_submitted_emails()
 
     print("\n" + "=" * 65)
-    print("🚀 GOOGLE AMBASSADOR — PRODUCT TRIAL (PARTICIPANT FEEDBACK)")
+    print("🚀 GOOGLE AMBASSADOR — PRODUCT TRIAL (DECEMBER FEEDBACK)")
     print(f"📂 Data File  : {csv_path} ({total} participants)")
     print(f"👤 Ambassador : {amb.get('name')} | GID: {amb.get('gid')} | Email: {amb.get('email')}")
     print(f"🔒 Lockfile   : {LOCK_FILE} ({len(submitted_emails)} done)")

@@ -18,10 +18,9 @@
     "branch": "Technology",
     "state": "Uttar Pradesh",
     "city": "Kanpur",
-    "game_idea_concept": "Vayu-Flow: Streets of Shor - cultural stealth action game.",
-    "gemini_chat_link": "https://gemini.google.com/",
     "google_doc_link": "https://docs.google.com/",
-    "nano_banana_link": "https://gemini.google.com/"
+    "nano_banana_link": "https://gemini.google.com/app/a4003e6a47222842",
+    "lyria_track_link": "https://gemini.google.com/app/a4003e6a47222842"
   },
   "product_trial_pre": {
     "form_url": "https://producttrialsurvey.geministudentambassador.com/",
@@ -63,21 +62,30 @@
   },
   "product_trial_feedback": {
     "form_url": "https://producttrialfeedback.geministudentambassador.com/",
-    "nano_prompt": "Vibrant futuristic mobile game key art poster for CHRONO-WEAVE: ECLIPSE OF AETHELGARD, Solarpunk meets cyber-celestial aesthetic, four diverse stylish young futuristic cadets standing heroically on a floating glass and gold observatory platform high above a glowing bioluminescent cloud sea. In the background, colossal floating marble spires, rotating golden astrolabe rings, and beams of rainbow starlight shooting toward a dramatic sky where three moons are eclipsing a radiant sun. Ultra-detailed 3D stylized animation art style, dynamic lighting, rich blues, golds, and neon cyan accents, epic composition, positive and adventurous mood, 8k resolution.",
-    "follow_up_prompts": "not used follow up prompts",
-    "win": "The prompt nailed the complex aesthetic fusion of 'Solarpunk' and 'Cyber-Celestial.' The generated key art instantly captured the unique tone of the floating city, accurately rendering distinct characters with futuristic gear in an epic, adventurous composition.",
-    "friction": "The initial challenge was visualizing the abstract, non-violent enemy. Instead of monsters, I had to define the 'Null-Drift' as swirling, geometric anomalies of frozen static and shadow, pushing the prompt to describe environmental puzzles instead of physical aggression.",
-    "the_idea": "To make the next build better, I would love to see a 'Co-op Preview Mode' in Gemini Chat to simulate interactions between characters and optimize synergy before visual generation.",
+    "plan_2027_areas": [
+      "Study"
+    ],
+    "plan_2027_motto": "Dream Big. Plan Smart. Stay Consistent. Achieve More.",
+    "plan_2027_description": "By the end of 2027, I want to become a more skilled, disciplined, and career-ready engineering student. My goal is to achieve a 9+ SGPA, solve at least 300 DSA problems, strengthen my AI/ML and full-stack development skills, build three industry-level projects, and secure a paid technical internship.\n\nFrom January to March, I will focus on academics and DSA fundamentals. From April to June, I will develop AI/ML and full-stack projects. From July to September, I will strengthen my portfolio, participate in hackathons, and apply for internships. From October to December, I will focus on advanced coding, mock interviews, communication skills, and placement preparation.\n\nI will use Google Gemini to create personalized study schedules, track monthly milestones, understand complex concepts, and improve my interview preparation. My ultimate goal is to turn my dreams into measurable achievements through consistency, continuous learning, and smart planning.",
+    "gemini_2027_chat_link": "https://gemini.google.com/app/a4003e6a47222842",
+    "nano_prompt": "Create a bold, colorful, modern 2027 vision board poster for an engineering student titled \"2027: Study & Build Mode\", featuring a clean desk with a coding laptop displaying AI/ML and full-stack projects, a 9+ SGPA academic badge, a 300 DSA milestone tracker, a hackathon trophy, a paid technical internship offer letter, a quarterly 2027 calendar, and prominent inspirational typography at the center reading \"Dream Big. Plan Smart. Stay Consistent. Achieve More.\" Vibrant blue, teal, and gold color palette, ultra-clean aesthetic, high resolution.",
+    "follow_up_prompts": "Make the typography of the motto bolder and more centered, add clear Q1-Q4 2027 study milestone icons, and brighten the overall lighting for a motivating aesthetic.",
+    "lyria_prompt": "An upbeat, energetic motivational pop-electronic track, 25 seconds long, with driving synth beats, uplifting chords, and lyrics centered around the hook \"Dream Big, Plan Smart, Stay Consistent, Achieve More\" celebrating coding milestones, learning, and winning 2027.",
+    "win": "Gemini Chat broke down my entire 2027 engineering roadmap into clear quarterly milestones, and Nano Banana instantly turned my study goals and motto into a crisp, motivating vision board that matched my exact aesthetic.",
+    "friction": "Getting all quarterly milestones and the exact motto text to appear cleanly without cluttering the vision board took a couple of refinements, so I simplified the layout instructions and emphasized focal hierarchy.",
+    "the_idea": "I would love to see a built-in template picker in Nano Banana for vision boards and study roadmaps, plus direct integration between Gemini Chat plans and Lyria mood presets.",
     "tools_used": [
       "Gemini Chat",
-      "Gemini Advanced"
+      "Gemini Advanced",
+      "Lyria"
     ],
-    "tool_usage": "Used Gemini Chat and Gemini Advanced to draft and refine my prompt before pasting into Nano Banana.",
-    "gpa_awareness": "Yes",
-    "gpa_registration": "Yes",
+    "tool_usage": "Used Gemini Chat and Gemini Advanced to structure my 2027 study roadmap and refine prompts before generating the vision board in Nano Banana and motivational track in Lyria.",
     "nano_used_before": "Never heard of it",
-    "first_output_usability": "Worked well right away",
-    "iterations": "1–2",
+    "lyria_used_before": "Never heard of it",
+    "nano_first_output_usability": "Worked well right away",
+    "lyria_first_output_usability": "Worked well right away",
+    "nano_iterations": "1–2",
+    "lyria_iterations": "1–2",
     "preferred_tools": [
       "Gemini",
       "ChatGPT"
