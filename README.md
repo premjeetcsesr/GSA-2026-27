@@ -63,7 +63,7 @@ Make sure **Python 3.10+** is installed on your machine.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/<your-username>/GSA-2026-27.git
+git clone https://github.com/premjeetcsesr/GSA-2026-27.git
 cd GSA-2026-27
 
 # 2. Install required packages
