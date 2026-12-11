@@ -84,8 +84,8 @@ Open **`Product-Trials/config.json`** and update your Ambassador details and fix
 {
   "ambassador": {
     "name": "Premjeet",
-    "email": "premjeetrajbhar2@gmail.com",
-    "gid": "733"
+    "email": "premjeetrajbhar@gmail.com",
+    "gid": "73"
   },
   "run_settings": {
     "start_from_person": 1,
