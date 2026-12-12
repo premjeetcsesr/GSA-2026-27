@@ -352,7 +352,7 @@ For any help, customization, or queries regarding this project, feel free to rea
 - **Author:** **Premjeet**
 - **Email:** [premjeetrajbhar2@gmail.com](mailto:premjeetrajbhar2@gmail.com)
 - **LinkedIn:** https://www.linkedin.com/in/premjeet-37804a2a9/
-- **Mobile / WhatsApp:** `+91- 9696951499` *(replace with your mobile number)*
+- **Mobile / WhatsApp:** `+91- 9696951499` 
 
 ---
 
